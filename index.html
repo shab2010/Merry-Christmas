@@ -911,36 +911,30 @@ function showVideos() {
 
 }
 
-/* COLLAGE DE FOTOGRAFÍAS PERSONALIZABLE */
-
-const collageGrid = document.getElementById("collageGrid");
-
-for (let i = 1; i <= 6; i++) {
-
-    const frame = document.createElement("div");
-
-    frame.className = "polaroid";
-
-    frame.innerHTML = `
-
-        <label class="photo-slot">
-
-            <span>♡ Coloca aquí una fotografía ♡</span>
-
-            <img alt="Fotografía personal">
-
-            <input type="file" accept="image/*"
-                onchange="loadPhoto(event, this)">
-
-        </label>
-
-        <p>Our memories ♡</p>
-
-    `;
-
-    collageGrid.appendChild(frame);
-
-}
+/* COLLAGE CON FOTOGRAFÍAS JPG */ const collageGrid = document.getElementById("collageGrid");
+    
+    for (let i = 1; i <= 6; i++) { 
+        
+        const frame = document.createElement("div");
+        
+        frame.className = "polaroid"; 
+        
+        frame.innerHTML = ` 
+        <div class="photo-slot"> 
+        <span>♡ Nuestro recuerdo ♡</span> 
+        
+        <img
+        src="recuerdo${i}.jpg" 
+        alt="Nuestro recuerdo" 
+        onload="this.previousElementSibling.style.display='none'"
+        onerror="this.style.display='none'" 
+        
+        > 
+        </div> 
+        <p>Our memories ♡</p> 
+        `; 
+        collageGrid.appendChild(frame); 
+    } 
 
 /* CARGAR FOTOGRAFÍAS DESDE EL DISPOSITIVO */
 
