@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merry Christmas Shemi ❤️</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -158,21 +159,25 @@ button { font-family: inherit; }
     to { opacity: 1; }
 }
 
+/* FONDO DE AHYEON */
 .slide-bg {
     filter: blur(16px) brightness(.45);
     transform: scale(1.1);
 }
 
+/* IMAGEN PRINCIPAL A PANTALLA COMPLETA */
 .portrait {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center center;
     z-index: 1;
     filter: brightness(.76);
 }
 
+/* CAPA OSCURA SOBRE LA IMAGEN */
 .slide::after {
     content: "";
     position: absolute;
@@ -182,7 +187,7 @@ button { font-family: inherit; }
     pointer-events: none;
 }
 
-/* CARTAS */
+/* CARTA CERRADA */
 .letter-container {
     position: relative;
     z-index: 3;
@@ -375,6 +380,7 @@ button { font-family: inherit; }
     text-shadow: 0 2px 8px #000;
 }
 
+/* BOTÓN FINAL */
 .end-btn {
     margin-top: 25px;
     padding: 13px 25px;
@@ -538,6 +544,7 @@ button { font-family: inherit; }
 
     .letter-paper p { font-size: 19px; }
     .letter-paper h2 { font-size: 35px; }
+
     .collage-grid { gap: 15px; }
 
     .polaroid { padding: 8px 8px 25px; }
@@ -565,6 +572,12 @@ button { font-family: inherit; }
     }
 
     .final-note .signature { font-size: 38px; }
+
+    /* IMAGEN DE AHYEON AJUSTADA AL CELULAR */
+    .portrait {
+        object-fit: cover;
+        object-position: center center;
+    }
 }
 </style>
 </head>
@@ -574,6 +587,7 @@ button { font-family: inherit; }
 <!-- PORTADA -->
 <section id="portada">
     <img class="cover-bg" src="portada.jpg" alt="Navidad">
+
     <div class="cover-content">
         <h1>Merry Christmas<br>Shemi</h1>
         <p>✧ A LITTLE CHRISTMAS SURPRISE ✧</p>
@@ -586,6 +600,7 @@ button { font-family: inherit; }
 <!-- PRESENTACIÓN -->
 <section id="presentacion">
     <div id="slides"></div>
+
     <div class="navigation">
         <button class="nav-btn" onclick="changeSlide(-1)">❮ Anterior</button>
         <span class="counter" id="counter">1 / 8</span>
@@ -596,19 +611,24 @@ button { font-family: inherit; }
 <!-- NOTA ESPECIAL -->
 <section id="nota-final">
     <img class="v-image" src="v.jpg" alt="V de BTS">
+
     <div class="final-note">
         <div class="letter-decoration">✧ ❄ ✧</div>
+
         <p class="main-phrase">
             Al final del invierno, siempre llega la primavera, y esa primavera eres tú.
         </p>
+
         <p class="thanks">Gracias x existir ♡</p>
         <p class="signature">Abel</p>
+
         <div class="letter-decoration">❄ ✧ ❄</div>
+
         <button class="end-btn" onclick="showCollage()">Continuar ♡</button>
     </div>
 </section>
 
-<!-- COLLAGE PERSONALIZABLE -->
+<!-- COLLAGE -->
 <section id="collage">
     <h2>Our little memories</h2>
     <p>Cada recuerdo es una pequeña parte de nuestra historia. ♡</p>
@@ -697,9 +717,11 @@ photos.forEach((photo, index) => {
         <img class="portrait" src="${photo}" alt="Ahyeon">
 
         <div class="letter-container">
+
             <div class="letter-closed" id="closed${index}">
                 <h2>Una carta para ti ♡</h2>
                 <p>Tengo unas palabras que quiero compartir contigo...</p>
+
                 <button class="open-btn" onclick="openLetter(${index})">
                     Abrir mi carta 💌
                 </button>
@@ -708,11 +730,16 @@ photos.forEach((photo, index) => {
             <div class="letter-paper" id="paper${index}">
                 <h2>Para mi niña hermosa ♡</h2>
                 <p>${messages[index]}</p>
-                <div class="letter-decoration">✧ ❄ ♡ ❄ ✧</div>
+
+                <div class="letter-decoration">
+                    ✧ ❄ ♡ ❄ ✧
+                </div>
+
                 <button class="close-btn" onclick="closeLetter(${index})">
                     Cerrar carta
                 </button>
             </div>
+
         </div>
     `;
 
@@ -766,7 +793,7 @@ function updateCounter() {
         (currentSlide + 1) + " / 8";
 }
 
-/* NOTA DE V Y COLLAGE */
+/* NOTA FINAL Y COLLAGE */
 function showCollage() {
     document.getElementById("nota-final").style.display = "none";
     document.getElementById("collage").style.display = "block";
@@ -791,7 +818,7 @@ const collagePhotos = [
     null
 ];
 
-collagePhotos.forEach((photo, index) => {
+collagePhotos.forEach((photo) => {
     const frame = document.createElement("div");
     frame.className = "polaroid";
 
