@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas Shemi ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #790e24;
+    --dark-red: #4d0718;
+    --gold: #d6ae68;
+    --cream: #fff5e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #160b10;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* NIEVE */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    z-index: 1000;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* PORTADA */
+
+#portada {
+    min-height: 100svh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.cover-bg,
+.slide-bg,
+.final-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.cover-bg {
+    filter: brightness(.65);
+    transform: scale(1.04);
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    animation: appear 2s ease forwards;
+}
+
+.cover-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 145px);
+    line-height: 1.15;
+    color: #fff0ce;
+    text-shadow:
+        0 3px 5px #4a1010,
+        0 0 20px #e9bd77,
+        0 0 45px rgba(255,215,150,.6);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+.cover-content p {
+    font-size: clamp(18px, 3vw, 27px);
+    color: #fff3df;
+    letter-spacing: 4px;
+    margin-top: 15px;
+}
+
+@keyframes titleGlow {
+    from { transform: scale(.96); filter: brightness(.9); }
+    to { transform: scale(1.03); filter: brightness(1.2); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.start-btn,
+.nav-btn,
+.open-btn {
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #a3223c, #590b20);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 35px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 20px #0005;
+}
+
+.start-btn {
+    margin-top: 35px;
+}
+
+.start-btn:hover,
+.nav-btn:hover,
+.open-btn:hover {
+    transform: translateY(-4px);
+    background: #bd3650;
+    box-shadow: 0 0 20px #d6ae68;
+}
+
+/* PRESENTACIÓN DE AHYEON */
+
+#presentacion {
+    display: none;
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slide {
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px 100px;
+    overflow: hidden;
+}
+
+.slide.active {
+    display: flex;
+    animation: slideIn 1s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.slide-bg {
+    filter: blur(16px) brightness(.45);
+    transform: scale(1.1);
+}
+
+.portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+    filter: brightness(.76);
+}
+
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(38,5,15,.12),
+        rgba(35,5,15,.35)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CARTA CERRADA */
+
+.letter-container {
+    position: relative;
+    z-index: 3;
+    width: min(90%, 520px);
+    text-align: center;
+    margin-top: 15px;
+}
+
+.letter-closed {
+    background: rgba(255,245,231,.92);
+    color: #681b2a;
+    border: 2px solid #d4ad6b;
+    border-radius: 12px;
+    padding: 28px 22px;
+    box-shadow: 0 10px 40px #0008;
+    position: relative;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.letter-closed::before,
+.letter-paper::before {
+    content: "❄ ✧ ❄ ✧ ❄";
+    display: block;
+    color: #bd8c48;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.letter-closed h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    font-weight: normal;
+}
+
+.letter-closed p {
+    font-size: 20px;
+    margin: 10px 0 20px;
+}
+
+.open-btn {
+    font-size: 17px;
+}
+
+/* CARTA ABIERTA */
+
+.letter-paper {
+    display: none;
+    width: min(94%, 620px);
+    max-height: 72svh;
+    overflow-y: auto;
+    padding: 30px 27px;
+    color: #55202a;
+    background: rgba(255,247,234,.87);
+    border: 2px solid #d8b77d;
+    border-radius: 12px;
+    box-shadow: 0 10px 45px #0008;
+    text-align: left;
+    backdrop-filter: blur(5px);
+    animation: letterOpen .8s ease;
+}
+
+.letter-paper.show {
+    display: block;
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: scale(.85) translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.letter-paper h2 {
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    font-size: 40px;
+    color: #941f3a;
+    margin-bottom: 15px;
+}
+
+.letter-paper p {
+    font-size: 21px;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #b58a4d;
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+.close-btn {
+    display: block;
+    margin: 20px auto 0;
+    border: none;
+    border-radius: 20px;
+    background: #7c1730;
+    color: white;
+    padding: 10px 22px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* NAVEGACIÓN */
+
+.navigation {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+    padding: 0 10px;
+}
+
+.nav-btn {
+    padding: 10px 19px;
+    font-size: 16px;
+}
+
+.counter {
+    color: white;
+    font-size: 18px;
+    text-shadow: 0 2px 5px black;
+}
+
+/* NOTA DE V */
+
+#nota-final {
+    display: none;
+    position: relative;
+    min-height: 100svh;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 25px;
+}
+
+.v-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(.55);
+}
+
+.final-note {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 650px);
+    text-align: center;
+    padding: 45px 25px;
+    background: rgba(255,247,231,.83);
+    color: #54212a;
+    border: 2px solid #d8b77d;
+    box-shadow: 0 10px 40px #0008;
+    animation: appear 1.5s ease;
+}
+
+.final-note .main-phrase {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 7vw, 66px);
+    line-height: 1.2;
+}
+
+.final-note .thanks {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+.final-note .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    margin-top: 22px;
+    color: #9b263f;
+}
+
+/* COLLAGE */
+
+#collage {
+    display: none;
+    min-height: 100svh;
+    background:
+        radial-gradient(circle, #51474a, #171419);
+    padding: 35px 15px 100px;
+    text-align: center;
+}
+
+#collage h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 75px);
+    color: #ffe8c4;
+    margin-bottom: 12px;
+}
+
+#collage > p {
+    color: #f8e9d8;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.collage-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: center;
+}
+
+.polaroid {
+    background: #fffaf0;
+    padding: 12px 12px 35px;
+    box-shadow: 0 8px 25px #0008;
+    transform: rotate(-2deg);
+    position: relative;
+    min-width: 0;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:nth-child(3n) {
+    transform: rotate(1deg);
+}
+
+.photo-slot {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background:
+        linear-gradient(135deg, #e8dfd5, #c8bcb1);
+    border: 1px dashed #a89584;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.photo-slot span {
+    color: #75665d;
+    font-size: 17px;
+    padding: 10px;
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+.photo-slot input {
+    display: none;
+}
+
+.polaroid p {
+    color: #5e4650;
+    font-family: 'Great Vibes', cursive;
+    font-size: 24px;
+    margin-top: 10px;
+}
+
+/* VIDEOS */
+
+#videos {
+    display: none;
+    min-height: 100svh;
+    position: relative;
+    padding: 40px 18px 100px;
+    text-align: center;
+    overflow: hidden;
+}
+
+#videos .final-bg {
+    filter: blur(4px) brightness(.48);
+    transform: scale(1.04);
+}
+
+.videos-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: auto;
+}
+
+.videos-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 8vw, 78px);
+    color: #fff0d5;
+    margin-bottom: 10px;
+}
+
+.videos-content > p {
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+.video-card {
+    padding: 15px;
+    background: rgba(255,245,232,.88);
+    border: 2px solid #d7b779;
+    border-radius: 12px;
+    margin: 25px auto;
+    max-width: 650px;
+    box-shadow: 0 8px 25px #0007;
+}
+
+.video-card h3 {
+    color: #6b1830;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    background: #1b1115;
+}
+
+/* BOTÓN FINAL */
+
+.end-btn {
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #8c1e38;
+    border: 1px solid #d8b77d;
+    color: white;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .cover-content h1 {
+        font-size: clamp(65px, 15vw, 100px);
+    }
+
+    .letter-paper {
+        padding: 23px 19px;
+        max-height: 68svh;
+    }
+
+    .letter-paper p {
+        font-size: 19px;
+    }
+
+    .letter-paper h2 {
+        font-size: 35px;
+    }
+
+    .collage-grid {
+        gap: 15px;
+    }
+
+    .polaroid {
+        padding: 8px 8px 25px;
+    }
+
+    .polaroid p {
+        font-size: 19px;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<section id="portada">
+    <img class="cover-bg" src="portada.jpg" alt="Navidad">
+
+    <div class="cover-content">
+        <h1>Merry Christmas<br>Shemi</h1>
+        <p>✧ A LITTLE CHRISTMAS SURPRISE ✧</p>
+        <button class="start-btn" onclick="startPresentation()">
+            Abrir mi regalo ❤️
+        </button>
+    </div>
+</section>
+
+<!-- PRESENTACIÓN -->
+
+<section id="presentacion">
+
+    <div id="slides"></div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="changeSlide(-1)">
+            ❮ Anterior
+        </button>
+
+        <span class="counter" id="counter">1 / 8</span>
+
+        <button class="nav-btn" onclick="changeSlide(1)">
+            Siguiente ❯
+        </button>
+    </div>
+
+</section>
+
+<!-- NOTA ESPECIAL -->
+
+<section id="nota-final">
+
+    <img class="v-image" src="v.jpg" alt="V de BTS">
+
+    <div class="final-note">
+        <div class="letter-decoration">✧ ❄ ✧</div>
+
+        <p class="main-phrase">
+            Al final del invierno, siempre llega la primavera,
+            y esa primavera eres tú.
+        </p>
+
+        <p class="thanks">Gracias x existir ♡</p>
+
+        <p class="signature">Abel</p>
+
+        <div class="letter-decoration">❄ ✧ ❄</div>
+
+        <button class="end-btn" onclick="showCollage()">
+            Continuar ♡
+        </button>
+    </div>
+
+</section>
+
+<!-- COLLAGE PERSONALIZABLE -->
+
+<section id="collage">
+
+    <h2>Our little memories</h2>
+
+    <p>
+        Cada recuerdo es una pequeña parte de nuestra historia. ♡
+    </p>
+
+    <div class="collage-grid" id="collageGrid"></div>
+
+    <button class="end-btn" onclick="showVideos()">
+        Una última sorpresa ❄
+    </button>
+
+</section>
+
+<!-- VIDEOS -->
+
+<section id="videos">
+
+    <img class="final-bg" src="fondo_final.jpg" alt="Ahyeon">
+
+    <div class="videos-content">
+
+        <h2>One last little surprise ♡</h2>
+
+        <p>
+            Porque todavía hay momentos bonitos por compartir...
+        </p>
+
+        <div class="video-card">
+            <h3>Un recuerdo para ti ♡</h3>
+
+            <video controls playsinline preload="metadata">
+                <source src="video1.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+        </div>
+
+        <div class="video-card">
+            <h3>Y uno más... ❄</h3>
+
+            <video controls playsinline preload="metadata">
+                <source src="video2.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+        </div>
+
+        <p style="font-family:'Great Vibes';font-size:38px;color:#ffe5bd;">
+            Merry Christmas, my love. ❤️
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+
+/* FRASES DE LAS OCHO CARTAS */
+
+const messages = [
+
+`Feliz Navidad mi amor, ¿Te tome x sorpresa?, yo digo q tal vez, no se como vallas a reaccionar al leer esto, es la primera vez q intentó hacer esto con alguien, y me alegro de estar haciendo esto para ti, espero que lo disfrutes, y en caso de q no sea así, almenos lo hice con cada pedazito de mi corazón para verte feliz.`,
+
+`No soy muy romántico, y nisiquiera soy poeta, la poeta de los 2 eres tú jajaja, bueno, a lo q vengo. Gracias x estar conmigo a pesar de q soy una persona demasiado imperfecta, y algo aburrida, no sabes lo feliz q me hace el pensar en q x fin pude encontrar lo q más anhelaba en cada uno de mis días, y lo q más anhelaba con toda mi alma eras tú, le diste color a mi mundo con cada palabra y cada muestra de amor q me das todos los días, eres mi mayor razón x la q tengo unas ganas inmensas de querer vivir y dibujar una sonrisa en tu rostro cada día q estés conmigo.`,
+
+`Te amo, y es verdad q aún te amo como desde el día en q comenzamos a salir, mi corazón sigue palpitando cada vez más rápido cuando vienes a mi mente en los momentos comunes, no puedo evitar el seguir leyendo conversaciones q tuvimos con anterioridad, y q me gusta recordarlos cada día de mi vida, y es verdad, sonrió como un desquiciado cuando lo hago, pero es algo imposible de evitar cuando ya te adueñaste de mi corazón y de mi alma. Te amo a más q a nada en el mundo Shesa.`,
+
+`Siempre me a gustado guardar y recordar cosas q son tuyas o q provienen de ti, y sabes q tengo un álbum en mi galería con todo lo q me mandas, ya sean fotos de Ahyeon, fotos de ti, o de videos e imágenes de los juegos q juegas y decides mandármelos, sigo guardandolos, xq son el mayor tesoro q puedo tener, y eso te incluye a ti, pero tu estás guardada en mi alma y en cada parte de mi.`,
+
+`Eres mi niña hermosa, mi princesa, y la chica con los sentimientos más hermosos q pueda haber en el mundo, me gusta mucho ser parte de tu vida, pero me gusta aún más el q tú seas parte de la mía, no me imagino un mundo en el q tú no estés en el, te has convertido en una de mis rutinas más importantes para mi, no importa el momento o la hora, siempre te estoy extrañando con cada segundo q pasa, la distancia puede ser dolorosa, pero mientras tengamos aunq sea solo un poco de esperanza y amor entre nosotros, se vuelve más fácil llevar este dolor q nos pueda llevar hasta donde esta el otro.`,
+
+`A veces solo me gustaría tenerte a mi lado, pero tengo q ser paciente, no importa los años en los q te tenga q esperar, estaré dispuesto a esperar el tiempo q sea necesario para q pueda ver esos ojitos tan hermosos q se q me miraran con amor, y los brazos en los q e esperado estar, y el tan siquiera escuchar los latidos de tú corazón q son un "te amo" para mi, seré paciente para q algún día de estos todo esto se vuelva realidad, y no en un simple sueño.`,
+
+`No me canso de escucharte hablar, no importa el tema q sea, si quieres hablarme de cuanto amas a Babymonster o a Ahyeon, estoy dispuesto a escucharte y hablar de ello, aunq no sepa nada del tema, me gustaría conocerte cada vez más, xq estoy enamorado de tu persona, estoy enamorado de tí, y siempre lo estaré, sería capaz de aprenderme toda su historia, sus canciones y todo x ti, pero de igual manera siempre puedes contarme las cosas q te hagan sentir bien o incluso mal, xq quiero ser una de las personas en las q te puedas apoyar, puede q no tenga una solución en el momento, pero siempre podré escucharte cada q lo necesites, te amo, y siempre querré lo mejor para tí.`,
+
+`Feliz Navidad amor, espero q nuestra relación siempre valla x el buen camino, y q en los tropiezos q lleguemos a tener, siempre podamos solucionarlo juntos. Te deseo mucha felicidad, amor, y buenas amistades, xq realmente las tienes, deseo q jamás se alejen de tu vida, y en caso de q lo quieras hacer, yo te ayudo a secuestrarlas, no tengo problema jajaja okno, pasatela bien amor, también deseo q goces de buena salud, para ti y para tu familia, xq pronto serán mi familia jajaja okno, me pongo nervioso y digo cosas al azar, bueno, puede ser, pero no y si. Te amo mucho mi niña hermosa, jamás lo olvides.`
+
+];
+
+const photos = [
+    "ahyeon1.jpg",
+    "ahyeon2.jpg",
+    "ahyeon3.jpg",
+    "ahyeon4.jpg",
+    "ahyeon5.jpg",
+    "ahyeon6.jpg",
+    "ahyeon7.jpg",
+    "ahyeon8.jpg"
+];
+
+let currentSlide = 0;
+
+const slidesContainer = document.getElementById("slides");
+
+/* CREAR LAS OCHO ESCENAS */
+
+photos.forEach((photo, index) => {
+
+    const slide = document.createElement("div");
+
+    slide.className = "slide" + (index === 0 ? " active" : "");
+
+    slide.innerHTML = `
+
+        <img class="slide-bg" src="${photo}" alt="">
+
+        <img class="portrait" src="${photo}" alt="Ahyeon">
+
+        <div class="letter-container">
+
+            <div class="letter-closed" id="closed${index}">
+
+                <h2>Una carta para ti ♡</h2>
+
+                <p>
+                    Tengo unas palabras que quiero compartir contigo...
+                </p>
+
+                <button class="open-btn"
+                    onclick="openLetter(${index})">
+                    Abrir mi carta 💌
+                </button>
+
+            </div>
+
+            <div class="letter-paper" id="paper${index}">
+
+                <h2>Para mi niña hermosa ♡</h2>
+
+                <p>${messages[index]}</p>
+
+                <div class="letter-decoration">
+                    ✧ ❄ ♡ ❄ ✧
+                </div>
+
+                <button class="close-btn"
+                    onclick="closeLetter(${index})">
+                    Cerrar carta
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    slidesContainer.appendChild(slide);
+
+});
+
+/* INICIAR */
+
+function startPresentation() {
+
+    document.getElementById("portada").style.display = "none";
+
+    document.getElementById("presentacion").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+    updateCounter();
+}
+
+/* ABRIR Y CERRAR CARTAS */
+
+function openLetter(index) {
+
+    document.getElementById("closed" + index).style.display = "none";
+
+    document.getElementById("paper" + index).classList.add("show");
+
+}
+
+function closeLetter(index) {
+
+    document.getElementById("closed" + index).style.display = "block";
+
+    document.getElementById("paper" + index).classList.remove("show");
+
+}
+
+/* CAMBIAR IMÁGENES */
+
+function changeSlide(direction) {
+
+    const allSlides = document.querySelectorAll(".slide");
+
+    allSlides[currentSlide].classList.remove("active");
+
+    currentSlide += direction;
+
+    if (currentSlide < 0) {
+        currentSlide = 0;
+    }
+
+    if (currentSlide >= allSlides.length) {
+
+        currentSlide = allSlides.length - 1;
+
+        document.getElementById("presentacion").style.display = "none";
+
+        document.getElementById("nota-final").style.display = "flex";
+
+        window.scrollTo(0, 0);
+
+        return;
+    }
+
+    allSlides[currentSlide].classList.add("active");
+
+    updateCounter();
+
+}
+
+function updateCounter() {
+
+    document.getElementById("counter").textContent =
+        (currentSlide + 1) + " / 8";
+
+}
+
+/* NOTA DE V Y COLLAGE */
+
+function showCollage() {
+
+    document.getElementById("nota-final").style.display = "none";
+
+    document.getElementById("collage").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+function showVideos() {
+
+    document.getElementById("collage").style.display = "none";
+
+    document.getElementById("videos").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+/* COLLAGE DE FOTOGRAFÍAS PERSONALIZABLE */
+
+const collageGrid = document.getElementById("collageGrid");
+
+for (let i = 1; i <= 6; i++) {
+
+    const frame = document.createElement("div");
+
+    frame.className = "polaroid";
+
+    frame.innerHTML = `
+
+        <label class="photo-slot">
+
+            <span>♡ Coloca aquí una fotografía ♡</span>
+
+            <img alt="Fotografía personal">
+
+            <input type="file" accept="image/*"
+                onchange="loadPhoto(event, this)">
+
+        </label>
+
+        <p>Our memories ♡</p>
+
+    `;
+
+    collageGrid.appendChild(frame);
+
+}
+
+/* CARGAR FOTOGRAFÍAS DESDE EL DISPOSITIVO */
+
+function loadPhoto(event, input) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Selecciona una imagen válida.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const slot = input.parentElement;
+
+        const img = slot.querySelector("img");
+
+        img.src = e.target.result;
+
+        img.style.display = "block";
+
+        slot.querySelector("span").style.display = "none";
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+/* NIEVE ANIMADA */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.textContent = Math.random() > .5 ? "❄" : "✧";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+
+    snow.style.opacity = Math.random() * .7 + .3;
+
+    snow.style.animationDuration = (Math.random() * 6 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 11000);
+
+}
+
+setInterval(createSnow, 300);
+
+</script>
+
+</body>
+</html>
